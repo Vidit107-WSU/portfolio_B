@@ -112,4 +112,59 @@ async function loadProducts() {
 // TODO Task 3: call loadProducts() here so it runs when the page loads.
 loadProducts();
 
+// Step 3: fetch a random dog image (same pattern as Task 1)
+async function fetchDog() {
+  const response = await fetch('https://dog.ceo/api/breeds/image/random');
 
+  if (!response.ok) {
+    throw new Error(`Error fetching dog: ${response.status}`);
+  }
+
+  return await response.json();
+}
+
+// Steps 4 and 5: show the image and breed name
+function displayDog(data) {
+  const output = document.getElementById('dog-output');
+
+  output.innerHTML = '';
+
+  const imageUrl = data.message;
+
+  const breedSegment = imageUrl.split('/breeds/')[1].split('/')[0];
+  const breedName = breedSegment.replace(/-/g, ' ');
+
+  const caption = document.createElement('p');
+  caption.className = 'breed-caption';
+  caption.textContent = breedName;
+
+  const img = document.createElement('img');
+  img.src = imageUrl;
+  img.alt = 'A ' + breedName + ' dog';
+
+  output.appendChild(caption);
+  output.appendChild(img);
+}
+
+// Steps 6 and 7: connect them, with error handling and a loading state
+async function loadDog() {
+  const loadingEl = document.getElementById('dog-loading');
+  const errorEl = document.getElementById('dog-error');
+
+  loadingEl.style.display = 'block';
+  errorEl.textContent = '';
+
+  try {
+    const data = await fetchDog();
+    displayDog(data);
+  } catch (error) {
+    console.error(error);
+    errorEl.textContent = 'Sorry, we could not load a dog picture. Please try again.';
+  } finally {
+    loadingEl.style.display = 'none';
+  }
+}
+
+// Step 8: click listener on the button
+const dogBtn = document.getElementById('dog-btn');
+dogBtn.addEventListener('click', loadDog);  
