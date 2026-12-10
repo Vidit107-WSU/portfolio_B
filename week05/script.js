@@ -86,6 +86,10 @@ function displayProducts(products) {
 
 async function loadProducts() {
   // TODO Task 3: call fetchProducts() and pass the result to displayProducts()
+  try {
+    const Products = await fetchProducts();
+    displayProducts(Products);
+  }
   //
   // TODO Task 4: wrap everything in a try/catch block.
   //              In the catch block, call showError() with a friendly message —
@@ -99,6 +103,6 @@ async function loadProducts() {
 // ── Initialisation ───────────────────────────────────────────────────────────
 
 // TODO Task 3: call loadProducts() here so it runs when the page loads.
-
+loadProducts();
 
 
