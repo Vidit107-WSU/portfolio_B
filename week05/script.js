@@ -86,16 +86,18 @@ function displayProducts(products) {
 
 async function loadProducts() {
   // TODO Task 3: call fetchProducts() and pass the result to displayProducts()
-  
+  try { 
     const Products = await fetchProducts();
     displayProducts(Products);
-  
+  }
   //
   // TODO Task 4: wrap everything in a try/catch block.
   //              In the catch block, call showError() with a friendly message —
   //              do not show the raw error object to the product.
   //
-  
+  catch (error) {
+    showError('Failed to load products. Pleasecheck the connection and try again.');
+  }
   // TODO Task 5: call showLoading() before the try block.
   //              Add a finally block that calls hideLoading().
 }
