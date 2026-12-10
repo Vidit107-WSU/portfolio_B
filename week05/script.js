@@ -34,11 +34,21 @@ async function fetchProducts() {
   //
   // Your code should:
   //   1. Call fetch() with the URL above, using await
+  const response = await fetch('https://dummyjson.com/products');
+
   //   2. Check response.ok — fetch() does NOT throw on 404 or 500, only on
   //      network failures. If response.ok is false, throw a new Error that
   //      includes response.status in the message
+  if (!response.ok) {
+    throw new Error(`Error fetching products: ${response.status}`);
+  }
+
   //   3. Call .json() on the response to parse the body, using await again and store //      it in a local variable data
+  const data = await response.json();
+
   //   4. Return the resulting array products from the local variable data 
+  return data.products;
+  
 }
 
 
