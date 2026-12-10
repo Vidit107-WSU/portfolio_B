@@ -48,7 +48,7 @@ async function fetchProducts() {
 
   //   4. Return the resulting array products from the local variable data 
   return data.products;
-  
+
 }
 
 
@@ -59,14 +59,28 @@ function displayProducts(products) {
   //
   // Steps:
   //   1. Get the container element: document.getElementById('product-list')
+  const container = document.getElementById('product-list');
+
   //   2. Clear any existing content: container.innerHTML = ''
+  container.innerHTML = '';
+
   //   3. Loop over the products array using forEach
+  products.forEach(product => {
+
   //   4. For each product, create a <div> element and set its className to   
   //      'product-card'
-  //   5. Add the product's category and title to the card
-  //   6. Append each card to the container
-}
+  const card = document.createElement('div');
+  card.className = 'product-card';
 
+  //   5. Add the product's title and category to the card
+  card.innerHTML = 
+  `<h2>${product.title}</h2>
+   <p class="category">${product.category}</p>`;
+   
+  //   6. Append each card to the container
+  container.appendChild(card);
+});
+}
 
 // ── Tasks 3–5 – loadProducts ────────────────────────────────────────────────────
 
