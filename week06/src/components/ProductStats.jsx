@@ -41,6 +41,11 @@ const totalProducts = products.length;
 const beautyCount = products.filter(product => product.category === 'beauty').length;
 const lowStockCount = products.filter(product => product.availabilityStatus === 'Low Stock').length;
 
+//Extension 2
+const lowStockRate = totalProducts ===0
+    ? 0
+    : Math.round((lowStockCount / totalProducts) * 100);
+
   return (
     <div className="product-stats">
       {/* TODO: render three stat blocks here */}
@@ -55,6 +60,12 @@ const lowStockCount = products.filter(product => product.availabilityStatus === 
       <div className="stat">
         <span className="stat-value">{lowStockCount}</span>
         <span className="stat-label">Low Stock Products</span>
+      </div>
+
+      {/*Extension 2*/}
+      <div className="stat">
+        <span className="stat-value">{lowStockRate}%</span>
+        <span className="stat-label">Low Stock Rate</span>
       </div>
     </div>
   );
