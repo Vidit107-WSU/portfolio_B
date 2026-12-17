@@ -5,7 +5,7 @@ function ProductCard({ title, category, stock, availabilityStatus }) {
       <h3>{title}</h3>
 
       <span className="stock">Stock: {stock}</span>
-    /* Exercise 2 */
+    {/* Exercise 2 */}
       {category === 'beauty' 
         ? <span className="badge beauty">Beauty</span>
         : <span className="badge fragrances">Fragrances</span>

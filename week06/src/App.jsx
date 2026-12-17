@@ -1,7 +1,7 @@
 import Header from './components/Header.jsx'
 import './App.css'; // Import the stylesheet
 import ProductCard from './components/ProductCard.jsx'
-// TODO Task 3: import ProductList here
+import ProductList from './components/ProductList.jsx'
 // TODO Task 4: import ProductStats here
 
 // Sample data taken from product API https://dummyjson.com/products— used in Tasks 1–5
@@ -22,15 +22,8 @@ function App() {
       
           <Header title="Product Directory" />
         
-        <ProductCard
-        title="Red Lipstick"
-        category="beauty"
-        stock={91}
-        availabilityStatus="In Stock"
-        />
-      {/*
-        Task 3: replace the single card with <ProductList products={PRODUCTS} />
-
+       <ProductList products={PRODUCTS} />
+{/*
         Task 4: render <ProductStats products={PRODUCTS} /> above the list.
 
         Task 5: add an <h2>Beauty Products</h2> heading and
