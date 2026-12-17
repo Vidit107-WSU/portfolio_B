@@ -16,6 +16,10 @@ const PRODUCTS = [
 
 function App() {
   const beautyProducts = PRODUCTS.filter(product => product.category === 'beauty');
+  //Extension 1
+  const sortedProducts = PRODUCTS.slice().sort(
+    (a, b) => a.title.localeCompare(b.title)
+  );
 
   return (
     <div className="app">
@@ -27,6 +31,9 @@ function App() {
        
       <h2>Beauty Products</h2>
       <ProductList products={beautyProducts} />
+//Extension 1
+      <h2> Products A-Z</h2>
+      <ProductList products={sortedProducts} />
     </div>
   );
 }
